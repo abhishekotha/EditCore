@@ -23,13 +23,13 @@ Designed for developers who want full control over rendering, cursor behavior, a
 ## 📦 Installation
 
 ```sh
-npm install react-text-editor
+npm install editcore
 ```
 
 or:
 
 ```sh
-yarn add react-text-editor
+yarn add editcore
 ```
 
 ## 🧩 Basic Usage Example
