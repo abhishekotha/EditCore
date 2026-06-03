@@ -1,0 +1,43 @@
+trigger:
+- azure-pipelines
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+
+# Stage 1
+- stage: Build
+  displayName: 'Build Stage'
+  jobs:
+  - job: BuildJob
+    steps:
+    - script: |
+        ls -a
+      displayName: 'Checking Directory'
+
+    - script: |
+        npm install
+      displayName: 'Install Dependencies'
+
+# Stage 2
+- stage: Test
+  displayName: 'Test Stage'
+  dependsOn: Build
+  jobs:
+  - job: TestJob
+    steps:
+    - script: |
+        echo "Running Tests"
+      displayName: 'Run Tests'
+
+# Stage 3
+- stage: Deploy
+  displayName: 'Deploy Stage'
+  dependsOn: Test
+  jobs:
+  - job: DeployJob
+    steps:
+    - script: |
+        echo "Deploying Application"
+      displayName: 'Deploy'
